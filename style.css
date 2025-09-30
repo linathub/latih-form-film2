@@ -1,0 +1,98 @@
+body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #081F5C;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .container {
+      width: 20%;
+      max-width: 800px;
+      margin: 130px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #081F5C;
+    }
+    form {
+      display: grid;
+      gap: 10px;
+    }
+    input, select, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    link p a{  
+     text-decoration: none;
+      background: #fafafa;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    
+    button:hover {
+      background: #0a2a80;
+    }
+
+    .container-list {
+      width: 50%;
+      max-width: 800px;
+      margin: 130px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    button-film{
+        
+      background: #fafafa;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #0a2a80;
+    }
+
+     .container-film {
+      width: 50%;
+      max-width: 800px;
+      margin: 130px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .star {
+      font-size: 22px;
+      color: #ccc;
+      cursor: pointer;
+    }
+    .star.active {
+      color: gold;
+    }
+    .film-card {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+    .film-card h3 {
+      margin: 0;
+      color: #081F5C;
+    }
+    .film-card small {
+      color: gray;
+    }

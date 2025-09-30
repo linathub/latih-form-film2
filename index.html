@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+<header>Movie Piuu</header>
+<div class="container-film">
+  <h2>Add Film</h2>
+  <form id="filmForm">
+    <label for="">Judul Film</label>
+    <input type="text" placeholder="Judul Film" required>
+
+    <label for="">Genre</label>
+    <select required>
+      <option value=""> Pilih Genre </option>
+      <option>Comedy</option>
+      <option>Action</option>
+      <option>Romance</option>
+      <option>Drama</option>
+      <option>Horror</option>
+      <option>Thriller</option>
+    </select>
+
+    <label for="">Tahun Produksi</label>
+    <input type="number" placeholder="Tahun Produksi" required>
+
+    <label for="">Sinopsis</label>
+    <textarea placeholder="Sinopsis" rows="3" required></textarea>
+
+    <label for="">Durasi</label>
+    <input type="text" placeholder="Durasi" required>
+
+    <label for="">Cast / Aktor</label>
+    <input type="text" placeholder="Cast / Aktor" required>
+
+    <label for="">Poster</label>
+    <input type="file" name="poster" accept="image/*" required>
+
+    
+    <label for="">Rating</label>
+    <div id="rating">
+      <span class="star" data-value="1">&#9733;</span>
+      <span class="star" data-value="2">&#9733;</span>
+      <span class="star" data-value="3">&#9733;</span>
+      <span class="star" data-value="4">&#9733;</span>
+      <span class="star" data-value="5">&#9733;</span>
+    </div>
+    
+    <button type="submit">Tambah Film</button>
+  </form>
+</div>
+
+<div class="container-list">
+  <h2>List Film</h2>
+  <div id="filmList"></div>
+</div>
+
+<script>
+  // Rating bintang
+  const stars = document.querySelectorAll(".star");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = star.getAttribute("data-value");
+      stars.forEach(s => s.classList.remove("active"));
+      for (let i = 0; i < selectedRating; i++) {
+        stars[i].classList.add("active");
+      }
+    });
+  });
+
+  // Form tambah film
+  const filmForm = document.getElementById("filmForm");
+  const filmList = document.getElementById("filmList");
+
+  filmForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const inputs = filmForm.querySelectorAll("input, select, textarea");
+    const data = {
+      judul: inputs[0].value,
+      genre: inputs[1].value,
+      tahun: inputs[2].value,
+      sinopsis: inputs[3].value,
+      durasi: inputs[4].value,
+      cast: inputs[5].value,
+      poster: inputs[6].value,
+      rating: selectedRating
+    };
+
+    const card = document.createElement("div");
+    card.className = "film-card";
+    card.innerHTML = `
+      <h3>${data.judul} (${data.tahun})</h3>
+      <small>Genre: ${data.genre} | Durasi: ${data.durasi} | Cast: ${data.cast} | Poster: ${gambar.poster} </small>
+      <p>${data.sinopsis}</p>
+      <p>Rating: ${"&#9733;".repeat(data.rating)}${"&#9734;".repeat(5-data.rating)}</p>
+    `;
+    filmList.appendChild(card);
+
+    filmForm.reset();
+    stars.forEach(s => s.classList.remove("active"));
+    selectedRating = 0;
+  });
+</script>
+
+</body>
+</html>
+
